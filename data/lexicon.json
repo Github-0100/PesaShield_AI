@@ -1,0 +1,354 @@
+{
+  "metadata": {
+    "purpose": "Multilingual normalization, vocabulary, lemmas, POS, and risk phrases."
+  },
+  "normalization": {
+    "tafadhali": "please",
+    "tuma": "send",
+    "nitumie": "send",
+    "utume": "send",
+    "haraka": "quickly",
+    "sasa": "now",
+    "sana": "very",
+    "kabisa": "extremely",
+    "pesa": "money",
+    "fedha": "money",
+    "doo": "money",
+    "chapaa": "money",
+    "ganji": "money",
+    "mkwanja": "money",
+    "akaunti": "account",
+    "namba": "number",
+    "nambari": "number",
+    "simu": "phone",
+    "piga": "call",
+    "nipigie": "call",
+    "pigia": "call",
+    "bonyeza": "press",
+    "thibitisha": "confirm",
+    "rudisha": "reverse",
+    "rejesha": "reverse",
+    "umeshinda": "win",
+    "zawadi": "reward",
+    "imefungwa": "block",
+    "imezuiwa": "block",
+    "salio": "balance",
+    "lipa": "pay",
+    "malipo": "payment",
+    "mkopo": "loan",
+    "chapchap": "quickly",
+    "yako": "your",
+    "si": "not",
+    "hapana": "no",
+    "usitume": [
+      "do",
+      "not",
+      "send"
+    ],
+    "usishare": [
+      "do",
+      "not",
+      "share"
+    ],
+    "usipige": [
+      "do",
+      "not",
+      "call"
+    ],
+    "usibonyeze": [
+      "do",
+      "not",
+      "press"
+    ]
+  },
+  "lemmas": {
+    "sending": "send",
+    "sent": "send",
+    "sends": "send",
+    "calling": "call",
+    "called": "call",
+    "blocked": "block",
+    "blocking": "block",
+    "reversed": "reverse",
+    "reversing": "reverse",
+    "accounts": "account",
+    "payments": "payment",
+    "paid": "pay",
+    "paying": "pay",
+    "transactions": "transaction",
+    "received": "receive",
+    "receiving": "receive",
+    "won": "win",
+    "winning": "win",
+    "rewards": "reward",
+    "confirming": "confirm",
+    "confirmed": "confirm",
+    "sharing": "share",
+    "shared": "share",
+    "upgraded": "upgrade",
+    "upgrading": "upgrade",
+    "expired": "expire",
+    "expires": "expire",
+    "suspended": "suspend",
+    "dialing": "dial",
+    "dialled": "dial"
+  },
+  "categories": {
+    "request": [
+      "send",
+      "share",
+      "provide",
+      "enter",
+      "confirm",
+      "reveal",
+      "give",
+      "dial",
+      "call",
+      "pay",
+      "press",
+      "click",
+      "reverse"
+    ],
+    "credential": [
+      "pin",
+      "otp",
+      "password",
+      "passcode"
+    ],
+    "urgency": [
+      "urgent",
+      "immediately",
+      "now",
+      "quickly",
+      "today",
+      "deadline",
+      "expire"
+    ],
+    "coercion": [
+      "block",
+      "suspend",
+      "penalty",
+      "freeze",
+      "terminate",
+      "lose",
+      "deactivate"
+    ],
+    "financial": [
+      "mpesa",
+      "fuliza",
+      "money",
+      "account",
+      "balance",
+      "transaction",
+      "payment",
+      "loan",
+      "paybill",
+      "till"
+    ],
+    "reversal": [
+      "reverse",
+      "reversal"
+    ],
+    "upgrade": [
+      "upgrade",
+      "limit",
+      "increase"
+    ],
+    "reward": [
+      "win",
+      "reward",
+      "prize",
+      "bonus"
+    ],
+    "authority": [
+      "official",
+      "support",
+      "care",
+      "agent",
+      "safaricom"
+    ],
+    "fee": [
+      "fee",
+      "charge",
+      "deposit"
+    ],
+    "receipt": [
+      "receive",
+      "confirm",
+      "paid",
+      "balance"
+    ],
+    "linkAction": [
+      "click",
+      "open",
+      "visit"
+    ],
+    "callback": [
+      "call",
+      "contact",
+      "phone"
+    ],
+    "dialAction": [
+      "dial",
+      "press"
+    ],
+    "transfer": [
+      "send",
+      "pay",
+      "transfer"
+    ]
+  },
+  "pos": {
+    "VERB": [
+      "send",
+      "share",
+      "provide",
+      "enter",
+      "confirm",
+      "reveal",
+      "give",
+      "dial",
+      "call",
+      "pay",
+      "press",
+      "click",
+      "reverse",
+      "receive",
+      "block",
+      "suspend",
+      "win",
+      "upgrade"
+    ],
+    "NOUN": [
+      "mpesa",
+      "fuliza",
+      "money",
+      "account",
+      "balance",
+      "transaction",
+      "payment",
+      "loan",
+      "paybill",
+      "till",
+      "pin",
+      "otp",
+      "password",
+      "passcode",
+      "fee",
+      "reward",
+      "number",
+      "phone"
+    ],
+    "ADV": [
+      "urgent",
+      "immediately",
+      "now",
+      "quickly",
+      "today",
+      "deadline",
+      "expire",
+      "very",
+      "extremely",
+      "not",
+      "never"
+    ],
+    "ADJ": [
+      "official",
+      "urgent"
+    ],
+    "PRON": [
+      "you",
+      "your",
+      "my",
+      "we"
+    ],
+    "DET": [
+      "a",
+      "an",
+      "the"
+    ],
+    "CONJ": [
+      "and",
+      "but",
+      "or",
+      "lakini"
+    ]
+  },
+  "stopWords": [
+    "a",
+    "an",
+    "the",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "of",
+    "to",
+    "for",
+    "in",
+    "on",
+    "at",
+    "and",
+    "or",
+    "with",
+    "by",
+    "from",
+    "your",
+    "you",
+    "my",
+    "me",
+    "our",
+    "we",
+    "please",
+    "na",
+    "ya",
+    "za",
+    "wa",
+    "kwa",
+    "ni",
+    "hii",
+    "hiyo"
+  ],
+  "riskPhrases": [
+    "reverse immediately",
+    "account block",
+    "account suspend",
+    "send pin",
+    "share pin",
+    "send otp",
+    "provide otp",
+    "upgrade limit",
+    "pay fee",
+    "call now",
+    "dial now",
+    "win reward",
+    "click link"
+  ],
+  "ngramTraining": {
+    "risk": {
+      "reverse immediately": 3,
+      "account block": 3,
+      "account suspend": 3,
+      "send pin": 3,
+      "share pin": 3,
+      "send otp": 3,
+      "provide otp": 3,
+      "upgrade limit": 3,
+      "pay fee": 3,
+      "call now": 3,
+      "dial now": 3,
+      "win reward": 3,
+      "click link": 3
+    },
+    "benign": {
+      "do not": 5,
+      "not share": 4,
+      "receive kes": 3,
+      "see you": 3,
+      "balance kes": 3,
+      "thank you": 3,
+      "transaction confirm": 3
+    }
+  }
+}

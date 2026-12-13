@@ -1,0 +1,518 @@
+{
+  "metadata": {
+    "purpose": "Compound forward chaining production rules with heuristic certainty factors; all conditions must hold; none must not hold."
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "name": "Credential request with financial context",
+      "all": [
+        "credentialRequest",
+        "financial"
+      ],
+      "none": [],
+      "cf": 0.86,
+      "family": "credential",
+      "priority": 30,
+      "assert": [
+        "suspectCredential"
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Credential request from personal sender",
+      "all": [
+        "credentialRequest",
+        "personalSender"
+      ],
+      "none": [],
+      "cf": 0.92,
+      "family": "credential",
+      "priority": 30,
+      "assert": [
+        "suspectCredential"
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Credential request with urgency",
+      "all": [
+        "credentialRequest",
+        "urgency"
+      ],
+      "none": [],
+      "cf": 0.9,
+      "family": "credential",
+      "priority": 30,
+      "assert": [
+        "suspectCredential"
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Credential request with callback",
+      "all": [
+        "credentialRequest",
+        "phone"
+      ],
+      "none": [],
+      "cf": 0.87,
+      "family": "credential",
+      "priority": 30,
+      "assert": [
+        "suspectCredential"
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Credential request with URL",
+      "all": [
+        "credentialRequest",
+        "url"
+      ],
+      "none": [],
+      "cf": 0.9,
+      "family": "credential",
+      "priority": 30,
+      "assert": [
+        "suspectCredential"
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "Credential request with brand claim",
+      "all": [
+        "credentialRequest",
+        "brandSender"
+      ],
+      "none": [],
+      "cf": 0.82,
+      "family": "credential",
+      "priority": 30,
+      "assert": [
+        "suspectCredential"
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "Urgent reversal",
+      "all": [
+        "reversal",
+        "urgency"
+      ],
+      "none": [],
+      "cf": 0.65,
+      "family": "reversal",
+      "priority": 30,
+      "assert": [
+        "suspectReversal"
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "Personal sender requests reversal",
+      "all": [
+        "reversal",
+        "personalSender"
+      ],
+      "none": [],
+      "cf": 0.76,
+      "family": "reversal",
+      "priority": 30,
+      "assert": [
+        "suspectReversal"
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "Reversal with callback",
+      "all": [
+        "reversal",
+        "callback",
+        "phone"
+      ],
+      "none": [],
+      "cf": 0.72,
+      "family": "reversal",
+      "priority": 30,
+      "assert": [
+        "suspectReversal"
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "Reversal with transfer instruction",
+      "all": [
+        "reversal",
+        "transfer"
+      ],
+      "none": [],
+      "cf": 0.7,
+      "family": "reversal",
+      "priority": 30,
+      "assert": [
+        "suspectReversal"
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "Upgrade with fee",
+      "all": [
+        "upgrade",
+        "fee"
+      ],
+      "none": [],
+      "cf": 0.78,
+      "family": "upgrade",
+      "priority": 30,
+      "assert": [
+        "suspectUpgrade"
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "Upgrade with personal sender",
+      "all": [
+        "upgrade",
+        "financial",
+        "personalSender"
+      ],
+      "none": [],
+      "cf": 0.65,
+      "family": "upgrade",
+      "priority": 30,
+      "assert": [
+        "suspectUpgrade"
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "Upgrade with credential request",
+      "all": [
+        "upgrade",
+        "credentialRequest"
+      ],
+      "none": [],
+      "cf": 0.85,
+      "family": "upgrade",
+      "priority": 30,
+      "assert": [
+        "suspectUpgrade"
+      ]
+    },
+    {
+      "id": "R14",
+      "name": "Reward with fee",
+      "all": [
+        "reward",
+        "fee"
+      ],
+      "none": [],
+      "cf": 0.79,
+      "family": "reward",
+      "priority": 30,
+      "assert": [
+        "suspectReward"
+      ]
+    },
+    {
+      "id": "R15",
+      "name": "Reward with personal sender",
+      "all": [
+        "reward",
+        "personalSender"
+      ],
+      "none": [],
+      "cf": 0.58,
+      "family": "reward",
+      "priority": 30,
+      "assert": [
+        "suspectReward"
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "Reward with urgency",
+      "all": [
+        "reward",
+        "urgency"
+      ],
+      "none": [],
+      "cf": 0.62,
+      "family": "reward",
+      "priority": 30,
+      "assert": [
+        "suspectReward"
+      ]
+    },
+    {
+      "id": "R17",
+      "name": "USSD with dial request",
+      "all": [
+        "ussd",
+        "dialAction"
+      ],
+      "none": [],
+      "cf": 0.68,
+      "family": "channel",
+      "priority": 30,
+      "assert": [
+        "suspectChannel"
+      ]
+    },
+    {
+      "id": "R18",
+      "name": "USSD with urgency",
+      "all": [
+        "ussd",
+        "urgency"
+      ],
+      "none": [],
+      "cf": 0.65,
+      "family": "channel",
+      "priority": 30,
+      "assert": [
+        "suspectChannel"
+      ]
+    },
+    {
+      "id": "R19",
+      "name": "Link with click instruction",
+      "all": [
+        "url",
+        "linkAction"
+      ],
+      "none": [],
+      "cf": 0.65,
+      "family": "channel",
+      "priority": 30,
+      "assert": [
+        "suspectChannel"
+      ]
+    },
+    {
+      "id": "R20",
+      "name": "Callback under threat",
+      "all": [
+        "phone",
+        "callback",
+        "coercion"
+      ],
+      "none": [],
+      "cf": 0.73,
+      "family": "channel",
+      "priority": 30,
+      "assert": [
+        "suspectChannel"
+      ]
+    },
+    {
+      "id": "R21",
+      "name": "Threat with urgent financial demand",
+      "all": [
+        "coercion",
+        "urgency",
+        "financial"
+      ],
+      "none": [],
+      "cf": 0.71,
+      "family": "pressure",
+      "priority": 30,
+      "assert": [
+        "suspectPressure"
+      ]
+    },
+    {
+      "id": "R22",
+      "name": "High fuzzy coercion with financial term",
+      "all": [
+        "highCoercion",
+        "financial"
+      ],
+      "none": [],
+      "cf": 0.55,
+      "family": "pressure",
+      "priority": 30,
+      "assert": [
+        "suspectPressure"
+      ]
+    },
+    {
+      "id": "R23",
+      "name": "High fuzzy urgency with request",
+      "all": [
+        "highUrgency",
+        "request"
+      ],
+      "none": [],
+      "cf": 0.48,
+      "family": "pressure",
+      "priority": 30,
+      "assert": [
+        "suspectPressure"
+      ]
+    },
+    {
+      "id": "R24",
+      "name": "Personal sender claiming authority",
+      "all": [
+        "personalSender",
+        "authority",
+        "financial"
+      ],
+      "none": [],
+      "cf": 0.65,
+      "family": "identity",
+      "priority": 30,
+      "assert": [
+        "suspectIdentity"
+      ]
+    },
+    {
+      "id": "R25",
+      "name": "Unknown sender requesting money",
+      "all": [
+        "unknownSender",
+        "moneyRequest"
+      ],
+      "none": [],
+      "cf": 0.58,
+      "family": "identity",
+      "priority": 30,
+      "assert": [
+        "suspectIdentity"
+      ]
+    },
+    {
+      "id": "R26",
+      "name": "Personal sender requesting money",
+      "all": [
+        "personalSender",
+        "moneyRequest"
+      ],
+      "none": [],
+      "cf": 0.66,
+      "family": "identity",
+      "priority": 30,
+      "assert": [
+        "suspectIdentity"
+      ]
+    },
+    {
+      "id": "R27",
+      "name": "Paybill with pressure",
+      "all": [
+        "paybill",
+        "moneyRequest",
+        "urgency"
+      ],
+      "none": [],
+      "cf": 0.62,
+      "family": "payment",
+      "priority": 30,
+      "assert": [
+        "suspectPayment"
+      ]
+    },
+    {
+      "id": "R28",
+      "name": "Till with pressure",
+      "all": [
+        "till",
+        "moneyRequest",
+        "urgency"
+      ],
+      "none": [],
+      "cf": 0.62,
+      "family": "payment",
+      "priority": 30,
+      "assert": [
+        "suspectPayment"
+      ]
+    },
+    {
+      "id": "R29",
+      "name": "Credential and channel escalation",
+      "all": [
+        "suspectCredential",
+        "suspectChannel"
+      ],
+      "none": [],
+      "cf": 0.82,
+      "family": "credential",
+      "priority": 30,
+      "assert": [
+        "escalated"
+      ]
+    },
+    {
+      "id": "R30",
+      "name": "Reversal and identity escalation",
+      "all": [
+        "suspectReversal",
+        "suspectIdentity"
+      ],
+      "none": [],
+      "cf": 0.75,
+      "family": "reversal",
+      "priority": 30,
+      "assert": [
+        "escalated"
+      ]
+    },
+    {
+      "id": "R31",
+      "name": "Protective warning without credential request",
+      "all": [
+        "protective",
+        "financialContext"
+      ],
+      "none": [
+        "credentialRequest",
+        "moneyRequest"
+      ],
+      "cf": -0.65,
+      "family": "protective",
+      "priority": 10,
+      "assert": [
+        "protectiveNotice"
+      ]
+    },
+    {
+      "id": "R32",
+      "name": "Receipt structure with brand-like sender",
+      "all": [
+        "receipt",
+        "transaction",
+        "brandSender"
+      ],
+      "none": [
+        "credentialRequest",
+        "moneyRequest"
+      ],
+      "cf": -0.35,
+      "family": "receipt",
+      "priority": 10,
+      "assert": [
+        "receiptCandidate"
+      ]
+    },
+    {
+      "id": "R33",
+      "name": "Probabilistic phrase feature with urgency",
+      "all": [
+        "ngramRisk",
+        "urgency"
+      ],
+      "none": [
+        "protective"
+      ],
+      "cf": 0.35,
+      "family": "pressure",
+      "priority": 15,
+      "assert": [
+        "suspectPressure"
+      ]
+    }
+  ]
+}

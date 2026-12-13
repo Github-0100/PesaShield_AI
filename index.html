@@ -1,0 +1,173 @@
+<!-- PesaShield AI: application shell, local SMS console, explainability
+dashboard and A-Frame scene. Uses no remote NLP APIs. The vendor library is
+loaded locally; see README for installing it before an offline demonstration. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PesaShield AI</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      window.AFRAME_CDN_ROOT = "vendor/";
+    </script>
+    <script src="vendor/aframe.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>PesaShield <span>AI</span></h1>
+        <p>Mobile money forensic NLP • Local analysis only</p>
+      </div>
+      <span id="status">Loading</span>
+    </header>
+    <main>
+      <section class="panel">
+        <h2>SMS console</h2>
+        <label for="preset">Synthetic examples</label
+        ><select id="preset">
+          <option value="">Choose a test message</option></select
+        ><label for="sender">Sender ID or number</label
+        ><input id="sender" placeholder="Sender (optional)" /><label
+          for="message"
+          >SMS message</label
+        ><textarea
+          id="message"
+          rows="6"
+          placeholder="Enter a fictional or redacted SMS"
+        ></textarea>
+        <div class="buttons">
+          <button id="analyze" disabled>Analyze SMS</button
+          ><button id="clear">Clear</button
+          ><button id="test">Run test cases</button>
+        </div>
+        <p id="feedback" role="status">Loading resources…</p>
+      </section>
+      <section class="panel">
+        <h2>Threat assessment</h2>
+        <div class="score" id="score">—</div>
+        <progress id="meter" max="100" value="0"></progress>
+        <h3 id="level">Awaiting input</h3>
+        <p id="advice">
+          Scores are heuristic, not verified fraud probabilities.
+        </p>
+        <p id="fuzzy"></p>
+        <p id="test-result"></p>
+      </section>
+      <section class="panel scene">
+        <h2>3D security operations centre</h2>
+        <p>
+          Click the phone to cycle examples; click the XAI panel to page through
+          evidence. Drag to look around.
+        </p>
+        <div id="scene-warning"></div>
+        <a-scene
+          embedded
+          vr-mode-ui="enabled: false"
+          background="color: #081326"
+          renderer="antialias: true"
+        >
+          <a-entity camera look-controls position="0 2.2 6"
+            ><a-entity
+              cursor="rayOrigin: mouse"
+              raycaster="objects: .clickable"
+            ></a-entity
+          ></a-entity>
+          <a-plane
+            rotation="-90 0 0"
+            width="18"
+            height="18"
+            color="#172a40"
+          ></a-plane>
+          <a-box
+            position="-2 1.5 0"
+            width="1.8"
+            height="2.7"
+            depth=".22"
+            color="#152b44"
+            class="clickable"
+            phone-console
+          ></a-box>
+          <a-plane
+            position="-2 1.5 .13"
+            width="1.58"
+            height="2.45"
+            color="#071622"
+          ></a-plane>
+          <a-text
+            id="phone-text"
+            position="-2.73 2.45 .15"
+            width="1.5"
+            wrap-count="23"
+            value="PESASHIELD\nClick phone to load a sample"
+            color="#c4f1ff"
+          ></a-text>
+          <a-box
+            id="threat-gauge"
+            position="0 0.5 0"
+            width=".55"
+            height="1"
+            depth=".45"
+            color="#22c55e"
+            threat-meter
+          ></a-box>
+          <a-text
+            id="suspicious-text"
+            position="0 2.8 .1"
+            align="center"
+            width="2.9"
+            wrap-count="19"
+            color="#ff4466"
+            value="EVIDENCE"
+          ></a-text
+          ><a-text
+            id="gauge-label"
+            position="0 3.2 0"
+            align="center"
+            width="3"
+            value="THREAT"
+          ></a-text>
+          <a-plane
+            position="2.1 1.8 0"
+            width="2.7"
+            height="2.9"
+            color="#10283c"
+            class="clickable"
+            reasoning-hud
+          ></a-plane>
+          <a-text
+            id="hud"
+            position=".86 2.98 .02"
+            width="2.45"
+            wrap-count="39"
+            anchor="left"
+            baseline="top"
+            value="XAI HUD\nAwaiting analysis"
+          ></a-text>
+          <a-entity light="type: ambient; intensity: .9"></a-entity
+          ><a-entity
+            light="type: directional; intensity: .6"
+            position="2 5 4"
+          ></a-entity>
+        </a-scene>
+      </section>
+      <section class="panel">
+        <h2>Explainable NLP</h2>
+        <h3>Token / POS / negation</h3>
+        <div id="tokens" class="tags"></div>
+        <h3>Named entities</h3>
+        <pre id="entities"></pre>
+        <h3>N-grams &amp; matches</h3>
+        <pre id="ngrams"></pre>
+        <h3>Rule chain</h3>
+        <pre id="rules"></pre>
+      </section>
+    </main>
+    <footer>
+      Educational prototype • No message is transmitted or stored • Verify
+      through independently trusted channels.
+    </footer>
+    <script src="js/AFrameComponents.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

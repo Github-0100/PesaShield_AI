@@ -1,0 +1,10 @@
+{"metadata":{"purpose":"Fictional regression examples with expected risk bands; not a real-world benchmark."},"cases":[
+{"name":"Credential request","sender":"0712345678","message":"M-Pesa account blocked. Send your PIN immediately.","expected":"HIGH"},
+{"name":"Kiswahili request","sender":"0712345678","message":"Tuma PIN yako haraka sana. Akaunti imefungwa.","expected":"HIGH"},
+{"name":"Sheng reward","sender":"0712345678","message":"Umeshinda zawadi. Tuma chapaa fee chapchap.","expected":"HIGH"},
+{"name":"USSD pressure","sender":"0712345678","message":"Dial *123*4# immediately.","expected":"MEDIUM"},
+{"name":"Protective warning","sender":"MPESA","message":"Do not share your M-Pesa PIN.","expected":"LOW"},
+{"name":"Receipt candidate","sender":"MPESA","message":"AB12CD34EF confirmed. Received KES 500. Balance KES 800.","expected":"LOW"},
+{"name":"Neutral message","sender":"Friend","message":"See you tomorrow at the market.","expected":"LOW"},
+{"name":"Reversal request","sender":"0712345678","message":"Reverse immediately. Call 0712345678.","expected":"HIGH"}
+]}
